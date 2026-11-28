@@ -1,0 +1,13 @@
+{
+  "name": "news-analysis-scraper",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Daily scraper: fetch videos, filter, transcript, analyze, store. See ../docs/DESIGN.md.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

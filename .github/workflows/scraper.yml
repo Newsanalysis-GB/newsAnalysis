@@ -1,0 +1,34 @@
+name: Daily scraper
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # Daily at 2 AM UTC — runs with no args, i.e. today's uploads only (days=1)
+  workflow_dispatch:  # manual runs from the Actions tab, e.g. to backfill after an outage
+    inputs:
+      days:
+        description: 'Backfill the last N calendar days (default 1 = today only)'
+        required: false
+        default: '1'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install --upgrade yt-dlp
+      - run: cd scraper && npm ci && node index.js --days=${{ github.event.inputs.days || '1' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_PROVIDER: gemini
+          GEMINI_MODEL_FILTER: gemini-3.5-flash-lite
+          GEMINI_MODEL_ANALYSIS: gemini-3.6-flash
+          MAX_VIDEOS_PER_CHANNEL_PER_DAY: '10'
+          MAX_RETRIES: '3'
+          # Deliberately NOT set here — GitHub-hosted runners aren't behind a TLS-intercepting
+          # proxy, so yt-dlp's normal certificate verification works. See .env.example.
+          # YTDLP_NO_CHECK_CERTIFICATES: 'false'

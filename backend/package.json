@@ -1,0 +1,12 @@
+{
+  "name": "news-analysis-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Read API: GET /api/videos, GET /api/videos/:videoId/analysis. Deployed on Vercel. See ../docs/DESIGN.md Section 7.",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
